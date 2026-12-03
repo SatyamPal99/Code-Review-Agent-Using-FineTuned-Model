@@ -7,4 +7,8 @@
     container_name: code-review-agent-container
     ports:
       - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./model_weights:/app/model_weights:ro
     restart: unless-stopped

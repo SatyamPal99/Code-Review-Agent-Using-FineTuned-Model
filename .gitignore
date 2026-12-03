@@ -10,3 +10,6 @@ model_weights/
 *.pth
 *.pptx
 generate_deck.py
+.env
+temp_llama/
+test.py

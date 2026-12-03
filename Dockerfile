@@ -1,24 +1,14 @@
-FROM python:3.10-slim
+FROM python:3.12-slim
 
-# Set working directory
 WORKDIR /app
 
-# Install system dependencies required for C++ builds (llama-cpp)
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    cmake \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy requirements and install dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 
-# Copy application code and model weights
 COPY app/ ./app/
-COPY model_weights/ ./model_weights/
+COPY static/ ./static/
 
-# Expose port
 EXPOSE 8000
 
-# Run FastAPI server
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

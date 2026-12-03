@@ -1,0 +1,10 @@
+venv/
+temp_llama/
+model_weights/
+tests/
+.git/
+.github/
+__pycache__/
+*.pyc
+.env
+test.py
